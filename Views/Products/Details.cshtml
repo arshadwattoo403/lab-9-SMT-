@@ -1,0 +1,65 @@
+@model ProductsApp.Models.Product
+
+@{
+    ViewData["Title"] = "Product Details";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h1 class="h2 fw-bold mb-0">Product Details</h1>
+            <a asp-action="Index" class="btn btn-outline-secondary">Back to List</a>
+        </div>
+
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                <div>
+                    <h2 class="h4 fw-semibold mb-1">@Model.Name</h2>
+                    <span class="badge bg-light text-dark border">@Model.Category</span>
+                </div>
+                @if (Model.IsAvailable)
+                {
+                    <span class="badge rounded-pill bg-success-subtle text-success border border-success-subtle px-3 py-2">Available</span>
+                }
+                else
+                {
+                    <span class="badge rounded-pill bg-secondary-subtle text-secondary border border-secondary-subtle px-3 py-2">Unavailable</span>
+                }
+            </div>
+            <div class="card-body p-4">
+                <dl class="row mb-0">
+                    <dt class="col-sm-4 text-muted">Product ID</dt>
+                    <dd class="col-sm-8">#@Model.Id</dd>
+
+                    <dt class="col-sm-4 text-muted">@Html.DisplayNameFor(m => m.Description)</dt>
+                    <dd class="col-sm-8">
+                        @(string.IsNullOrWhiteSpace(Model.Description) ? "No description provided." : Model.Description)
+                    </dd>
+
+                    <dt class="col-sm-4 text-muted">@Html.DisplayNameFor(m => m.Price)</dt>
+                    <dd class="col-sm-8 fs-5 fw-bold text-primary">@Model.Price.ToString("C")</dd>
+
+                    <dt class="col-sm-4 text-muted">@Html.DisplayNameFor(m => m.StockQuantity)</dt>
+                    <dd class="col-sm-8">
+                        @Model.StockQuantity units
+                        @if (Model.StockQuantity == 0)
+                        {
+                            <span class="badge bg-danger ms-2">Out of Stock</span>
+                        }
+                        else if (Model.StockQuantity < 10)
+                        {
+                            <span class="badge bg-warning text-dark ms-2">Low Stock</span>
+                        }
+                    </dd>
+
+                    <dt class="col-sm-4 text-muted">@Html.DisplayNameFor(m => m.CreatedAt)</dt>
+                    <dd class="col-sm-8">@Model.CreatedAt.ToLocalTime().ToString("f")</dd>
+                </dl>
+            </div>
+            <div class="card-footer bg-white py-3 d-flex justify-content-end gap-2">
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary px-4">Edit Product</a>
+                <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline-danger">Delete</a>
+            </div>
+        </div>
+    </div>
+</div>

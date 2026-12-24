@@ -1,0 +1,22 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="p-5 mb-4 bg-white rounded-3 shadow-sm border-0">
+    <div class="container-fluid py-3">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle mb-3">Lab 09 &bull; ASP.NET Core MVC</span>
+        <h1 class="display-5 fw-bold">Products Management App</h1>
+        <p class="col-md-8 fs-5 text-muted">
+            A full CRUD web application built with ASP.NET Core 9.0 MVC, Entity Framework Core, SQLite, and Bootstrap 5.
+            Manage product details, categories, pricing, stock quantities, and availability status.
+        </p>
+        <div class="d-flex flex-wrap gap-2 mt-4">
+            <a asp-controller="Products" asp-action="Index" class="btn btn-primary btn-lg px-4">
+                Browse Products
+            </a>
+            <a asp-controller="Products" asp-action="Create" class="btn btn-outline-secondary btn-lg px-4">
+                Add New Product
+            </a>
+        </div>
+    </div>
+</div>
